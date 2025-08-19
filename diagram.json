@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "author": "Eureka Royan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": 42.4,
+      "left": 145.1,
+      "attrs": { "common": "cathode" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 34.8, "left": -53.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -124.5,
+      "left": -303,
+      "attrs": { "temperature": "50.9", "humidity": "95" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht2",
+      "top": -134.1,
+      "left": -216.6,
+      "attrs": { "temperature": "50.9", "humidity": "95" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht3",
+      "top": -134.1,
+      "left": -130.2,
+      "attrs": { "temperature": "50.9", "humidity": "95" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 34.8,
+      "left": -101.8,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led3",
+      "top": 34.8,
+      "left": -140.2,
+      "attrs": { "color": "yellow" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "rgb1:COM", "esp:GND.1", "black", [ "v0" ] ],
+    [ "rgb1:B", "esp:25", "blue", [ "v0" ] ],
+    [ "rgb1:G", "esp:26", "green", [ "v0" ] ],
+    [ "rgb1:R", "esp:27", "red", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v38.4", "h105.6", "v-28.8" ] ],
+    [ "led1:A", "esp:33", "purple", [ "v0" ] ],
+    [ "esp:21", "dht1:SDA", "green", [ "h14.44", "v134.4", "h-115.2", "v-67.2" ] ],
+    [ "dht2:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "dht3:VCC", "dht2:VCC", "red", [ "v0", "h-86.4" ] ],
+    [ "dht2:SDA", "esp:22", "green", [ "v201.6", "h292.86" ] ],
+    [ "dht3:SDA", "esp:23", "green", [ "v0" ] ],
+    [ "dht3:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "dht2:GND", "esp:GND.2", "black", [ "v0" ] ],
+    [ "led2:C", "esp:GND.1", "green", [ "v76.8", "h-9.2" ] ],
+    [
+      "led3:C",
+      "led2:C",
+      "green",
+      [
+        "v-38.4",
+        "h-19.6",
+        "v-67.2",
+        "h-39.2",
+        "v-57.6",
+        "h-39.2",
+        "v-48",
+        "h-39.2",
+        "v-28.8",
+        "h175.6"
+      ]
+    ],
+    [ "led3:A", "esp:12", "green", [ "v0" ] ],
+    [ "led2:A", "esp:14", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
